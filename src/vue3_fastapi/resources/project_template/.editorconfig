@@ -10,11 +10,11 @@ insert_final_newline = true
 
 # Matches multiple files with brace expansion notation
 # Set default charset
-[*.{py,json,vue,js,ts,html,md,css}]
+[*.{py,json,jsonc,yaml,yml,vue,js,mjs,jsx,ts,tsx,html,md,mdx,css,astro}]
 charset = utf-8
 
 # 2 space indentation
-[*.{json,vue,js,ts,html,md,css}]
+[*.{json,jsonc,yaml,yml,vue,js,mjs,jsx,ts,tsx,html,md,mdx,css,astro}]
 indent_style = space
 indent_size = 2
 

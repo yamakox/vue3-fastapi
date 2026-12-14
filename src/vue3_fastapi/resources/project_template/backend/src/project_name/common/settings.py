@@ -1,7 +1,10 @@
+from dotenv import load_dotenv
 from pathlib import Path
 import os
 
 # MARK: environment variables
+
+load_dotenv()
 
 NAME = os.environ.get('NAME', '{{:新規作成するプロジェクト名:}}')
 PORT = int(os.environ.get('PORT', 8000))

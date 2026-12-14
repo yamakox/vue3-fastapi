@@ -179,6 +179,9 @@ class NewProject:
 
     def __copy_backend_files(self):
         print('[green]backendのファイルをコピーします。[/green]')
+        src_env = project_template_path / 'backend/.env.example'
+        dst_env = self.project_dir / 'backend/.env.example'
+        util.copy_file_with_variables(src_env, dst_env, self.variables)
         src_dir = project_template_path / 'backend/src/project_name'
         dst_dir = self.project_dir / 'backend/src' / self.package_name
         util.copy_dir_with_variables(src_dir, dst_dir, self.variables)
@@ -227,13 +230,22 @@ pattern = '(?P<base>\\d+\\.\\d+\\.\\d+)'
         frontend_dir = self.project_dir / 'frontend'
         subprocess.run(
             ['npm', 'install', '--save-dev', 
-             'prettier', 'prettier-plugin-tailwindcss', 
+             'oxfmt', 'oxlint', 'oxlint-tailwindcss', 
              'eslint', 'eslint-plugin-vue', 
-             'vite-plugin-vue-devtools', 
-             '@types/node', ], 
+             'vite-plugin-vue-devtools', ], 
             cwd=frontend_dir, 
             check=True,
         )
+        if self.use_typescript:
+            subprocess.run(
+                ['npm', 'install', '--save-dev', 
+                 '@tsconfig/node26', 
+                 '@types/node', 
+                 'typescript@~6.0.3', 
+                ], 
+                cwd=frontend_dir, 
+                check=True,
+            )
         self.__copy_frontend_files()
         self.__add_lines_to_frontend_gitignore()
         self.__modify_frontend_index_html()

@@ -119,7 +119,7 @@ def new(
             prompt = True
             python_version = inquirer.text(
                 message='Pythonバージョンを入力してください',
-                default='3.11',
+                default='3.14',
                 validate=lambda _, c: _validate_python_version(c),
             )
         if not use_options:
