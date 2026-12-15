@@ -114,7 +114,7 @@ class NewProject:
         frontend_name = self.project_name.lower()
         template = 'vue-ts' if self.use_typescript else 'vue'
         subprocess.run(
-            ['npm', 'create', 'vite@latest', frontend_name, '--', '--template', template, '--no-interactive', '--no-rolldown'], 
+            ['npm', 'create', 'vite@latest', '-y', frontend_name, '--', '--template', template, '--no-interactive', '--no-rolldown'], 
             cwd=self.project_dir, 
             check=True,
         )
